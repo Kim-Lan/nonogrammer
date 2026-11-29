@@ -41,14 +41,16 @@ const isSubmitLoading = ref<boolean>(false);
 const NOT_DONE_MESSAGE = 'You have not solved the puzzle yet';
 
 async function onSubmit() {
+  puzzleMessage.value = '';
+  puzzleErrorMessage.value = '';
   isLoading.value = true;
+  isSubmitLoading.value = true;
 
   const matchSolutionHash = await checkSolutionHash();
 
   if (!matchSolutionHash) {
     puzzleMessage.value = NOT_DONE_MESSAGE;
   } else {
-    isSubmitLoading.value = true;
     solved.value = await checkPuzzleSolution();
 
     if (solved.value) {
