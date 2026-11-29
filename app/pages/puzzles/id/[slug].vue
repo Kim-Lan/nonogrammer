@@ -30,7 +30,7 @@ const puzzleConfig = usePuzzleConfig();
 function navigateToPuzzleConfig() {
   const difficulty = puzzle.value ? puzzle.value.difficulty : puzzleConfig.difficulty;
   const height = puzzle.value ? puzzle.value.height : puzzleConfig.height;
-  const width = puzzle.value ? puzzle.value.with : puzzleConfig.with;
+  const width = puzzle.value ? puzzle.value.width : puzzleConfig.width;
 
   const id: Ref<string | null> = useStorage(`nonogrammer-puzzle-id-${difficulty}-${height}x${width}`, null);
 
