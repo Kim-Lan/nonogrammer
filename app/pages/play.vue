@@ -1,11 +1,17 @@
 <script setup lang="ts">
-const puzzleConfig = usePuzzleConfiguration();
+import { useStorage } from '@vueuse/core';
+
+const puzzleConfig = useStorage('nonogrammer-puzzle-configuration', {
+  height: 5,
+  width: 5,
+  difficulty: 'normal',
+});
 
 const sizes = ref<string[]>(['5x5', '10x10', '15x15', '20x20', '25x25', '30x30']);
-const selectedSize = ref<string>(`${puzzleConfig.width}x${puzzleConfig.height}`);
+const selectedSize = ref<string>(`${puzzleConfig.value.width}x${puzzleConfig.value.height}`);
 
 const difficulties = ref<string[]>(['Normal', 'Hard']);
-const selectedDifficulty = ref<string>(puzzleConfig.difficulty.charAt(0).toUpperCase() + puzzleConfig.difficulty.substring(1));
+const selectedDifficulty = ref<string>(puzzleConfig.value.difficulty.charAt(0).toUpperCase() + puzzleConfig.value.difficulty.substring(1));
 
 const isLoading = ref<boolean>(false);
 const errorMessage = ref<string>('');

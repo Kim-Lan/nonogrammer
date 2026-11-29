@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FetchError } from 'ofetch';
+import { useStorage } from '@vueuse/core';
 
 const props = defineProps<{
   puzzle: Nullable<PublicPuzzle>;
@@ -17,16 +18,16 @@ const capitalizedDifficulty = computed(() => {
   return difficulty ? difficulty.charAt(0).toUpperCase() + difficulty.substring(1) : '';
 });
 
-const puzzleConfig = usePuzzleConfiguration();
+const puzzleConfig = useStorage('nonogrammer-puzzle-configuration', {});
 
 const timer = useTemplateRef('timer');
 const puzzleContainer = useTemplateRef('puzzleContainer');
 
 onUpdated(() => {
   if (props.puzzle) {
-    puzzleConfig.height = props.puzzle.height!;
-    puzzleConfig.width = props.puzzle.width!;
-    puzzleConfig.difficulty = props.puzzle.difficulty!;
+    puzzleConfig.value.height = props.puzzle.height!;
+    puzzleConfig.value.width = props.puzzle.width!;
+    puzzleConfig.value.difficulty = props.puzzle.difficulty!;
     timer.value?.restart();
   }
 });

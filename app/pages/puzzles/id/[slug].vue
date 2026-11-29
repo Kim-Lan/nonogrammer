@@ -6,7 +6,11 @@ const route = useRoute();
 const slug: string = route.params.slug;
 
 const puzzle = ref<Nullable<PublicPuzzle>>(null);
-const puzzleConfig = usePuzzleConfiguration();
+const puzzleConfig = useStorage('nonogrammer-puzzle-configuration', {
+  height: 5,
+  width: 5,
+  difficulty: 'normal',
+});
 
 const errorMessage = ref<string>('');
 const isNewPuzzleLoading = ref<boolean>(false);
@@ -34,9 +38,9 @@ function navigateToPuzzleConfiguration() {
     height = puzzle.value.height;
     width = puzzle.value.width;
   } else {
-    difficulty = puzzleConfig.difficulty;
-    height = puzzleConfig.height;
-    width = puzzleConfig.width;
+    difficulty = puzzleConfig.value.difficulty;
+    height = puzzleConfig.value.height;
+    width = puzzleConfig.value.width;
   }
 
   const id: Ref<string | null> = useStorage(`nonogrammer-puzzle-id-${difficulty}-${height}x${width}`, null);
