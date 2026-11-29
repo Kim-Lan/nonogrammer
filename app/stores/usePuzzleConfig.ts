@@ -1,4 +1,4 @@
-export const usePuzzleConfiguration = defineStore('puzzle-configuration', () => {
+export const usePuzzleConfig = defineStore('puzzle-config', () => {
   const height = ref<number>(5);
   const width = ref<number>(5);
   const difficulty = ref<string>('normal');
@@ -11,6 +11,6 @@ export const usePuzzleConfiguration = defineStore('puzzle-configuration', () => 
 },
 {
   persist: {
-    key: 'nonogrammer-puzzle-configuration',
+    key: 'nonogrammer-puzzle-config',
   },
 });

@@ -22,12 +22,6 @@ describe('puzzle configuration e2e test', async () => {
     const page = await createPage('/play');
 
     try {
-      // Set desktop size
-      await page.setViewportSize({
-        width: 1280,
-        height: 720,
-      });
-
       // Select puzzle difficulty
       const capitalizedDifficulty = difficulty.charAt(0).toUpperCase() + difficulty.substring(1);
       await page.getByRole('combobox', { name: 'Puzzle Difficulty' }).click();
@@ -48,9 +42,8 @@ describe('puzzle configuration e2e test', async () => {
       // Wait for puzzle to load
       await page.waitForTimeout(3000);
 
-      // Navigate back to Play page
-      // Click Play in header
-      await page.getByRole('banner').getByRole('link', { name: 'Play', exact: true }).click();
+      // Navigate back to puzzle selection page
+      await page.getByRole('link', { name: 'Back to Puzzle Selection', exact: true }).click();
 
       // Verify navigation to puzzle selection page
       await page.waitForURL(`**/play`);

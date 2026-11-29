@@ -28,7 +28,10 @@ async function copyPermalink() {
 
 <template>
   <div class="flex flex-row items-center">
-    <h3 class="mr-2">
+    <h3
+      aria-label="puzzle-id"
+      class="mr-2"
+    >
       Puzzle ID: {{ slug }}
     </h3>
     <UTooltip text="Copy Puzzle ID">

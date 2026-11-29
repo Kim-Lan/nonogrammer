@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const puzzleConfig = usePuzzleConfiguration();
+const puzzleConfig = usePuzzleConfig();
 
 const sizes = ref<string[]>(['5x5', '10x10', '15x15', '20x20', '25x25', '30x30']);
 const selectedSize = ref<string>(`${puzzleConfig.width}x${puzzleConfig.height}`);
@@ -13,7 +13,7 @@ const errorMessage = ref<string>('');
 const slug = ref<string>('');
 const slugError = ref<string>('');
 
-async function navigateToPuzzleConfiguration() {
+async function navigateToPuzzleConfig() {
   isLoading.value = true;
   errorMessage.value = '';
   try {
@@ -87,7 +87,7 @@ async function navigateToPuzzleSlug() {
           class="justify-center w-32 h-9"
           trailing-icon="boxicons:arrow-big-right-filled"
           :disabled="isLoading"
-          @click="navigateToPuzzleConfiguration()"
+          @click="navigateToPuzzleConfig()"
         >
           Go to Puzzle
         </UButton>

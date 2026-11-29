@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FetchError } from 'ofetch';
+import { useStorage } from '@vueuse/core';
 
 const route = useRoute();
 const slug: string = route.params.slug;
@@ -7,22 +8,45 @@ const slug: string = route.params.slug;
 const puzzle = ref<Nullable<PublicPuzzle>>(null);
 
 const errorMessage = ref<string>('');
+const isNewPuzzleLoading = ref<boolean>(false);
 
 onMounted(async () => await getPuzzle());
 
 async function getPuzzle() {
   errorMessage.value = '';
   try {
-    const response = await $fetch(`/api/puzzles/${slug}`);
+    const response = await $fetch(`/api/puzzles/${slug}`, {
+      method: 'GET',
+    });
     puzzle.value = response;
   } catch (error: unknown) {
     puzzle.value = null;
-
     errorMessage.value = getFetchErrorMessage(error as FetchError);
   }
+}
+
+const puzzleConfig = usePuzzleConfig();
+
+function navigateToPuzzleConfig() {
+  const difficulty = puzzle.value ? puzzle.value.difficulty : puzzleConfig.difficulty;
+  const height = puzzle.value ? puzzle.value.height : puzzleConfig.height;
+  const width = puzzle.value ? puzzle.value.width : puzzleConfig.width;
+
+  const id: Ref<string | null> = useStorage(`nonogrammer-puzzle-id-${difficulty}-${height}x${width}`, null);
+
+  if (id.value === slug) {
+    id.value = null;
+  }
+
+  navigateTo(`/puzzles/${difficulty}/${height}x${width}`);
 }
 </script>
 
 <template>
-  <PuzzlePage :puzzle="puzzle" :error-message="errorMessage" />
+  <PuzzlePage
+    :puzzle="puzzle"
+    :error-message="errorMessage"
+    :is-new-puzzle-loading="isNewPuzzleLoading"
+    @new-puzzle="navigateToPuzzleConfig"
+  />
 </template>

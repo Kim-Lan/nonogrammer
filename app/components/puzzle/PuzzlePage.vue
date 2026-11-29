@@ -3,7 +3,12 @@ import type { FetchError } from 'ofetch';
 
 const props = defineProps<{
   puzzle: Nullable<PublicPuzzle>;
-  errorMessage?: string;
+  errorMessage: string;
+  isNewPuzzleLoading: boolean;
+}>();
+
+const emit = defineEmits<{
+  (e: 'newPuzzle'): void;
 }>();
 
 const capitalizedDifficulty = computed(() => {
@@ -12,18 +17,19 @@ const capitalizedDifficulty = computed(() => {
   return difficulty ? difficulty.charAt(0).toUpperCase() + difficulty.substring(1) : '';
 });
 
-const puzzleConfig = usePuzzleConfiguration();
+const puzzleConfig = usePuzzleConfig();
+
+const timer = useTemplateRef('timer');
+const puzzleContainer = useTemplateRef('puzzleContainer');
 
 onUpdated(() => {
   if (props.puzzle) {
     puzzleConfig.height = props.puzzle.height!;
     puzzleConfig.width = props.puzzle.width!;
     puzzleConfig.difficulty = props.puzzle.difficulty!;
+    timer.value?.restart();
   }
 });
-
-const timer = useTemplateRef('timer');
-const puzzleContainer = useTemplateRef('puzzleContainer');
 
 const solved = ref<boolean>(false);
 
@@ -83,6 +89,14 @@ async function checkPuzzleSolution(): Promise<boolean> {
   }
   return false;
 }
+
+function onNewPuzzle() {
+  puzzleMessage.value = '';
+  puzzleErrorMessage.value = '';
+  solved.value = false;
+  puzzleContainer.value?.clear();
+  emit('newPuzzle');
+}
 </script>
 
 <template>
@@ -108,8 +122,10 @@ async function checkPuzzleSolution(): Promise<boolean> {
     <PuzzleControls
       v-if="puzzle"
       :disabled="isLoading"
+      :is-new-puzzle-loading="isNewPuzzleLoading"
       :is-submit-loading="isSubmitLoading"
       @submit="onSubmit"
+      @new-puzzle="onNewPuzzle"
     />
 
     <div

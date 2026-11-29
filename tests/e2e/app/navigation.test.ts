@@ -169,8 +169,9 @@ describe('navigation e2e test', async () => {
       // Verify puzzle page matches slug
       expect(new URL(page.url()).pathname).toBe(`/puzzles/id/${slug}`);
 
+      // Verify puzzle loaded
       await page.getByRole('heading', { name: 'Normal 5x5', exact: true }).waitFor();
-      await page.getByRole('heading', { name: `Puzzle ID: ${slug}`, exact: true }).waitFor();
+      await page.getByText(`Puzzle ID: ${slug}`, { exact: true }).waitFor();
     } finally {
       await page.close();
     }
