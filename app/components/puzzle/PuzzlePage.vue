@@ -44,14 +44,15 @@ const NOT_DONE_MESSAGE = 'You have not solved the puzzle yet';
 
 async function onSubmit() {
   solvedErrorMessage.value = '';
-  isLoading.value = true;
-  isSubmitLoading.value = true;
 
   const matchSolutionHash = await checkSolutionHash();
 
   if (!matchSolutionHash) {
     toast.add({ title: NOT_DONE_MESSAGE });
   } else {
+    isLoading.value = true;
+    isSubmitLoading.value = true;
+
     solved.value = await checkPuzzleSolution();
 
     if (solved.value) {
@@ -60,10 +61,10 @@ async function onSubmit() {
     } else {
       toast.add({ title: NOT_DONE_MESSAGE });
     }
-  }
 
-  isLoading.value = false;
-  isSubmitLoading.value = false;
+    isLoading.value = false;
+    isSubmitLoading.value = false;
+  }
 }
 
 async function checkSolutionHash(): Promise<boolean> {
@@ -125,6 +126,7 @@ function onNewPuzzle() {
     <PuzzleControls
       v-if="puzzle"
       :disabled="isLoading"
+      :solved
       @submit="onSubmit"
       @new-puzzle="onNewPuzzle"
     />

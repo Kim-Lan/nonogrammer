@@ -1,6 +1,7 @@
 <script setup lang="ts">
 defineProps<{
   disabled: boolean;
+  solved: boolean;
 }>();
 
 defineEmits<{
@@ -22,7 +23,7 @@ const isSubmitLoading = inject<Ref<boolean>>(isSubmitLoadingKey, ref(false));
       New Puzzle
     </UButton>
     <UButton
-      :disabled="disabled || isNewPuzzleLoading"
+      :disabled="disabled || solved || isNewPuzzleLoading"
       :loading="isSubmitLoading"
       @click="$emit('submit')"
     >
