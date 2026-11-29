@@ -8,7 +8,6 @@ const slug: string = route.params.slug;
 const puzzle = ref<Nullable<PublicPuzzle>>(null);
 
 const errorMessage = ref<string>('');
-const isNewPuzzleLoading = ref<boolean>(false);
 
 onMounted(async () => await getPuzzle());
 
@@ -46,7 +45,6 @@ function navigateToPuzzleConfig() {
   <PuzzlePage
     :puzzle="puzzle"
     :error-message="errorMessage"
-    :is-new-puzzle-loading="isNewPuzzleLoading"
     @new-puzzle="navigateToPuzzleConfig"
   />
 </template>

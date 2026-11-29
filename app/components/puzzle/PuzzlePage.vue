@@ -4,7 +4,6 @@ import type { FetchError } from 'ofetch';
 const props = defineProps<{
   puzzle: Nullable<PublicPuzzle>;
   errorMessage: string;
-  isNewPuzzleLoading: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -37,6 +36,8 @@ const puzzleMessage = ref<string>('');
 const puzzleErrorMessage = ref<string>('');
 const isLoading = ref<boolean>(false);
 const isSubmitLoading = ref<boolean>(false);
+
+provide(Symbol('isSubmitLoading') as InjectionKey<boolean>, isSubmitLoading.value);
 
 const NOT_DONE_MESSAGE = 'You have not solved the puzzle yet';
 
@@ -124,8 +125,6 @@ function onNewPuzzle() {
     <PuzzleControls
       v-if="puzzle"
       :disabled="isLoading"
-      :is-new-puzzle-loading="isNewPuzzleLoading"
-      :is-submit-loading="isSubmitLoading"
       @submit="onSubmit"
       @new-puzzle="onNewPuzzle"
     />

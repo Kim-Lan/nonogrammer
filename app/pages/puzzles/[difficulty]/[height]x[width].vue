@@ -13,6 +13,7 @@ const puzzleId: Ref<string | null> = useStorage(`nonogrammer-puzzle-id-${difficu
 const errorMessage = ref<string>('');
 
 const isNewPuzzleLoading = ref<boolean>(false);
+provide(Symbol('isNewPuzzleLoading') as InjectionKey<boolean>, isNewPuzzleLoading.value);
 
 onMounted(async () => {
   if (puzzleId.value) {
@@ -66,7 +67,6 @@ function setPuzzle(publicPuzzle: Nullable<PublicPuzzle>) {
   <PuzzlePage
     :puzzle="puzzle"
     :error-message="errorMessage"
-    :is-new-puzzle-loading="isNewPuzzleLoading"
     @new-puzzle="getNewPuzzle"
   />
 </template>
