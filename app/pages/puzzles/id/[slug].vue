@@ -16,17 +16,19 @@ onMounted(async () => await getPuzzle());
 async function getPuzzle() {
   errorMessage.value = '';
   try {
-    const response = await $fetch(`/api/puzzles/${slug}`);
+    const response = await $fetch(`/api/puzzles/${slug}`, {
+      method: 'GET',
+    });
     puzzle.value = response;
   } catch (error: unknown) {
     puzzle.value = null;
-
     errorMessage.value = getFetchErrorMessage(error as FetchError);
   }
 }
 
 function navigateToPuzzleConfiguration() {
   let difficulty, height, width;
+
   if (puzzle.value) {
     difficulty = puzzle.value.difficulty;
     height = puzzle.value.height;
@@ -36,10 +38,13 @@ function navigateToPuzzleConfiguration() {
     height = puzzleConfig.height;
     width = puzzleConfig.width;
   }
+
   const id: Ref<string | null> = useStorage(`nonogrammer-puzzle-id-${difficulty}-${height}x${width}`, null);
+
   if (id.value === slug) {
     id.value = null;
   }
+
   navigateTo(`/puzzles/${difficulty}/${height}x${width}`);
 }
 </script>
