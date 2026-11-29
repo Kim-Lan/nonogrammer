@@ -1,17 +1,11 @@
 <script setup lang="ts">
-import { useStorage } from '@vueuse/core';
-
-const puzzleConfig = useStorage('nonogrammer-puzzle-configuration', {
-  height: 5,
-  width: 5,
-  difficulty: 'normal',
-});
+const puzzleConfig = usePuzzleConfig();
 
 const sizes = ref<string[]>(['5x5', '10x10', '15x15', '20x20', '25x25', '30x30']);
-const selectedSize = ref<string>(`${puzzleConfig.value.width}x${puzzleConfig.value.height}`);
+const selectedSize = ref<string>(`${puzzleConfig.width}x${puzzleConfig.height}`);
 
 const difficulties = ref<string[]>(['Normal', 'Hard']);
-const selectedDifficulty = ref<string>(puzzleConfig.value.difficulty.charAt(0).toUpperCase() + puzzleConfig.value.difficulty.substring(1));
+const selectedDifficulty = ref<string>(puzzleConfig.difficulty.charAt(0).toUpperCase() + puzzleConfig.difficulty.substring(1));
 
 const isLoading = ref<boolean>(false);
 const errorMessage = ref<string>('');
@@ -19,7 +13,7 @@ const errorMessage = ref<string>('');
 const slug = ref<string>('');
 const slugError = ref<string>('');
 
-async function navigateToPuzzleConfiguration() {
+async function navigateToPuzzleConfig() {
   isLoading.value = true;
   errorMessage.value = '';
   try {
@@ -93,7 +87,7 @@ async function navigateToPuzzleSlug() {
           class="justify-center w-32 h-9"
           trailing-icon="boxicons:arrow-big-right-filled"
           :disabled="isLoading"
-          @click="navigateToPuzzleConfiguration()"
+          @click="navigateToPuzzleConfig()"
         >
           Go to Puzzle
         </UButton>
