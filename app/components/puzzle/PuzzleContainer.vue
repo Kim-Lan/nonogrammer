@@ -84,13 +84,21 @@ const normalizedGrid: ComputedRef<Grid<string>> = computed(() => {
   return chunk(normalizedState, props.width) as Grid<string>;
 });
 
+function clear() {
+  puzzleState.value = [];
+}
+
 defineExpose({
+  clear,
   normalizedGrid,
 });
 </script>
 
 <template>
-  <div class="puzzle-container w-max mx-auto pb-4 lg:pb-2">
+  <div
+    class="puzzle-container w-max mx-auto pb-4 lg:pb-2"
+    @contextmenu.prevent
+  >
     <div
       ref="puzzleGrid"
       class="puzzle-grid"
@@ -99,7 +107,6 @@ defineExpose({
       @pointerup="onPointerUp"
       @pointercancel="endDrag"
       @lostpointercapture="endDrag"
-      @contextmenu.prevent
     >
       <PuzzleCell
         v-for="n in height * width"

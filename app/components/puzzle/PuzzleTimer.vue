@@ -5,11 +5,17 @@ onMounted(() => stopwatch.start());
 
 defineExpose({
   stop,
+  restart,
   formattedTime,
 });
 
 function stop() {
   stopwatch.stop();
+}
+
+function restart() {
+  stopwatch.reset();
+  stopwatch.start();
 }
 
 function formattedTime(): string {

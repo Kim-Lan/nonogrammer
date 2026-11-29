@@ -12,6 +12,8 @@ const puzzleId: Ref<string | null> = useStorage(`nonogrammer-puzzle-id-${difficu
 
 const errorMessage = ref<string>('');
 
+const isNewPuzzleLoading = ref<boolean>(false);
+
 onMounted(async () => {
   if (puzzleId.value) {
     await getPuzzleById(puzzleId.value);
@@ -35,6 +37,7 @@ async function getPuzzleById(id: string) {
 
 async function getNewPuzzle() {
   errorMessage.value = '';
+  isNewPuzzleLoading.value = true;
   try {
     const response = await $fetch('/api/puzzles/system', {
       method: 'POST',
@@ -48,6 +51,8 @@ async function getNewPuzzle() {
   } catch (error: unknown) {
     setPuzzle(null);
     errorMessage.value = getFetchErrorMessage(error as FetchError);
+  } finally {
+    isNewPuzzleLoading.value = false;
   }
 }
 
@@ -58,5 +63,10 @@ function setPuzzle(publicPuzzle: Nullable<PublicPuzzle>) {
 </script>
 
 <template>
-  <PuzzlePage :puzzle="puzzle" :error-message="errorMessage" />
+  <PuzzlePage
+    :puzzle="puzzle"
+    :error-message="errorMessage"
+    :is-new-puzzle-loading="isNewPuzzleLoading"
+    @new-puzzle="getNewPuzzle"
+  />
 </template>
