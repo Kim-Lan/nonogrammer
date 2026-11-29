@@ -1,14 +1,14 @@
 import type { ConfigOptions } from '@nuxt/test-utils/playwright';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, devices } from '@playwright/test';
-import env from './lib/env';
 
+/* eslint-disable node/no-process-env */
 export default defineConfig<ConfigOptions>({
-  testDir: './tests/e2e',
+  testDir: './tests/playwright',
   fullyParallel: true,
-  forbidOnly: !!env.CI,
-  retries: env.CI ? 2 : 0,
-  workers: env.CI ? 1 : undefined,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
     trace: 'on-first-retry',
