@@ -43,7 +43,7 @@ describe('puzzle configuration e2e test', async () => {
       await page.waitForTimeout(3000);
 
       // Navigate back to puzzle selection page
-      await page.getByRole('button', { name: 'Back to Puzzle Selection', exact: true }).click();
+      await page.getByRole('link', { name: 'Back to Puzzle Selection', exact: true }).click();
 
       // Verify navigation to puzzle selection page
       await page.waitForURL(`**/play`);
