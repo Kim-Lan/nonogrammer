@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FetchError } from 'ofetch';
+import { useStorage } from '@vueuse/core';
 
 const route = useRoute();
 const height: number = Number(route.params.height);
@@ -7,14 +8,13 @@ const width: number = Number(route.params.width);
 const difficulty: string = route.params.difficulty;
 
 const puzzle = ref<Nullable<PublicPuzzle>>(null);
-const { puzzleIds } = storeToRefs(usePuzzleIds());
+const puzzleId: Ref<string | null> = useStorage(`nonogrammer-puzzle-id-${difficulty}-${height}x${width}`, null);
 
 const errorMessage = ref<string>('');
 
 onMounted(async () => {
-  const id = puzzleIds.value[difficulty]![`${height}x${width}`];
-  if (id) {
-    await getPuzzleById(id);
+  if (puzzleId.value) {
+    await getPuzzleById(puzzleId.value);
   } else {
     await getNewPuzzle();
   }
@@ -53,7 +53,7 @@ async function getNewPuzzle() {
 
 function setPuzzle(publicPuzzle: Nullable<PublicPuzzle>) {
   puzzle.value = publicPuzzle;
-  puzzleIds.value[difficulty]![`${height}x${width}`] = puzzle.value ? puzzle.value.slug : null;
+  puzzleId.value = puzzle.value ? puzzle.value.slug : null;
 }
 </script>
 
