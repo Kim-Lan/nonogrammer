@@ -27,18 +27,10 @@ async function getPuzzle() {
 
 const puzzleConfig = usePuzzleConfig();
 
-function navigateToPuzzleConfiguration() {
-  let difficulty, height, width;
-
-  if (puzzle.value) {
-    difficulty = puzzle.value.difficulty;
-    height = puzzle.value.height;
-    width = puzzle.value.width;
-  } else {
-    difficulty = puzzleConfig.difficulty;
-    height = puzzleConfig.height;
-    width = puzzleConfig.width;
-  }
+function navigateToPuzzleConfig() {
+  const difficulty = puzzle.value ? puzzle.value.difficulty : puzzleConfig.difficulty;
+  const height = puzzle.value ? puzzle.value.height : puzzleConfig.height;
+  const width = puzzle.value ? puzzle.value.with : puzzleConfig.with;
 
   const id: Ref<string | null> = useStorage(`nonogrammer-puzzle-id-${difficulty}-${height}x${width}`, null);
 
@@ -55,6 +47,6 @@ function navigateToPuzzleConfiguration() {
     :puzzle="puzzle"
     :error-message="errorMessage"
     :is-new-puzzle-loading="isNewPuzzleLoading"
-    @new-puzzle="navigateToPuzzleConfiguration"
+    @new-puzzle="navigateToPuzzleConfig"
   />
 </template>
