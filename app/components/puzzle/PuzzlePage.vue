@@ -32,33 +32,33 @@ onUpdated(() => {
 
 const solved = ref<boolean>(false);
 
-const puzzleMessage = ref<string>('');
-const puzzleErrorMessage = ref<string>('');
+const solvedMessage = ref<string>('');
+const solvedErrorMessage = ref<string>('');
 const isLoading = ref<boolean>(false);
 const isSubmitLoading = ref<boolean>(false);
 
-provide(Symbol('isSubmitLoading') as InjectionKey<boolean>, isSubmitLoading.value);
+provide(isSubmitLoadingKey, isSubmitLoading);
 
+const toast = useToast();
 const NOT_DONE_MESSAGE = 'You have not solved the puzzle yet';
 
 async function onSubmit() {
-  puzzleMessage.value = '';
-  puzzleErrorMessage.value = '';
+  solvedErrorMessage.value = '';
   isLoading.value = true;
   isSubmitLoading.value = true;
 
   const matchSolutionHash = await checkSolutionHash();
 
   if (!matchSolutionHash) {
-    puzzleMessage.value = NOT_DONE_MESSAGE;
+    toast.add({ title: NOT_DONE_MESSAGE });
   } else {
     solved.value = await checkPuzzleSolution();
 
     if (solved.value) {
       timer.value?.stop();
-      puzzleMessage.value = `Congrats! You solved the puzzle in ${timer.value?.formattedTime()}`;
+      solvedMessage.value = `Congrats! You solved the puzzle in ${timer.value?.formattedTime()}`;
     } else {
-      puzzleMessage.value = NOT_DONE_MESSAGE;
+      toast.add({ title: NOT_DONE_MESSAGE });
     }
   }
 
@@ -76,8 +76,8 @@ async function checkSolutionHash(): Promise<boolean> {
 }
 
 async function checkPuzzleSolution(): Promise<boolean> {
-  puzzleMessage.value = '';
-  puzzleErrorMessage.value = '';
+  solvedMessage.value = '';
+  solvedErrorMessage.value = '';
   try {
     const response = await $fetch(`/api/puzzles/${props.puzzle?.slug}/solves`, {
       method: 'POST',
@@ -87,15 +87,15 @@ async function checkPuzzleSolution(): Promise<boolean> {
     });
     return response.solved;
   } catch (error: unknown) {
-    puzzleMessage.value = '';
-    puzzleErrorMessage.value = getFetchErrorMessage(error as FetchError);
+    solvedMessage.value = '';
+    solvedErrorMessage.value = getFetchErrorMessage(error as FetchError);
   }
   return false;
 }
 
 function onNewPuzzle() {
-  puzzleMessage.value = '';
-  puzzleErrorMessage.value = '';
+  solvedMessage.value = '';
+  solvedErrorMessage.value = '';
   solved.value = false;
   puzzleContainer.value?.clear();
   emit('newPuzzle');
@@ -130,18 +130,17 @@ function onNewPuzzle() {
     />
 
     <div
-      v-if="puzzleMessage"
-      class="font-bold bg-muted py-2 px-3 rounded-lg"
-      :class="{ 'text-success': solved }"
+      v-if="solvedMessage"
+      class="font-bold bg-muted text-success text-center py-2 px-3 rounded-lg"
     >
-      {{ puzzleMessage }}
+      {{ solvedMessage }}
     </div>
 
     <div
-      v-if="puzzleErrorMessage"
+      v-if="solvedErrorMessage"
       class="text-error font-bold"
     >
-      {{ puzzleErrorMessage }}
+      {{ solvedErrorMessage }}
     </div>
 
     <PuzzleTimer v-if="puzzle" ref="timer" />

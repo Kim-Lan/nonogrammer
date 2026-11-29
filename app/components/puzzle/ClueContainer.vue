@@ -4,15 +4,14 @@ const props = defineProps<{
   clues: number[][];
 }>();
 
-provide('direction', props.direction);
-provide('clues', props.clues);
+provide(Symbol('direction') as InjectionKey<'row' | 'column'>, props.direction);
 
-const height: number = inject('height') as number;
-const width: number = inject('width') as number;
-const cellSize: string = inject('cellSize') as string;
+const height = inject<number>(heightKey, 5);
+const width = inject<number>(widthKey, 5);
+const cellSize = inject<ComputedRef<string>>(cellSizeKey, computed(() => '24px'));
 
-const thickRows = inject<ComputedRef<Set<number>>>('thickRows')!;
-const thickColumns = inject<ComputedRef<Set<number>>>('thickColumns')!;
+const thickRows = inject<ComputedRef<Set<number>>>(thickRowsKey, computed(() => new Set()));
+const thickColumns = inject<ComputedRef<Set<number>>>(thickColumnsKey, computed(() => new Set()));
 </script>
 
 <template>

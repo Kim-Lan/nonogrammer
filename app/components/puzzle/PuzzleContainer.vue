@@ -9,7 +9,7 @@ const props = defineProps<{
   columnClues: number[][];
 }>();
 
-const cellSize = computed(() => {
+const cellSize = computed<string>(() => {
   if (props.width === 5) {
     return '26px';
   } else if (props.width === 10) {
@@ -21,15 +21,15 @@ const cellSize = computed(() => {
   }
 });
 
-provide('height', props.height);
-provide('width', props.width);
-provide('cellSize', cellSize);
+provide(heightKey, props.height);
+provide(widthKey, props.width);
+provide(cellSizeKey, cellSize);
 
 const thickRows = computed(() => getThickDividers(props.height));
 const thickColumns = computed(() => getThickDividers(props.width));
 
-provide('thickRows', thickRows);
-provide('thickColumns', thickColumns);
+provide(thickRowsKey, thickRows);
+provide(thickColumnsKey, thickColumns);
 
 function getThickDividers(size: number): Set<number> {
   const dividers = new Set<number>();

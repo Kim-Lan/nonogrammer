@@ -8,8 +8,8 @@ defineEmits<{
   (e: 'submit'): void;
 }>();
 
-const isNewPuzzleLoading = inject<boolean>('isNewPuzzleLoading', false);
-const isSubmitLoading = inject<boolean>('isSubmitLoading', false);
+const isNewPuzzleLoading = inject<Ref<boolean>>(isNewPuzzleLoadingKey, ref(false));
+const isSubmitLoading = inject<Ref<boolean>>(isSubmitLoadingKey, ref(false));
 </script>
 
 <template>
