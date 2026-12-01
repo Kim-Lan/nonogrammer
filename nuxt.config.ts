@@ -11,6 +11,7 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@pinia/nuxt',
     'pinia-plugin-persistedstate/nuxt',
+    'nuxt-simple-cookie-consent',
   ],
 
   components: [
@@ -55,5 +56,18 @@ export default defineNuxtConfig({
 
   piniaPluginPersistedstate: {
     storage: 'localStorage',
+  },
+
+  cookieConsent: {
+    expiresInDays: 180,
+    consentVersion: '1.0.0',
+    cookieName: 'nonogrammer-cookie-consent',
+    categories: {
+      necessary: {
+        label: 'Strictly Necessary',
+        description: 'Required for the basic functionality of the website.',
+        required: true,
+      },
+    },
   },
 });

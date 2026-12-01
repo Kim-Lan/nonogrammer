@@ -39,6 +39,7 @@
     "drizzle-orm": "1.0.0-rc.4",
     "lodash.chunk": "^4.2.0",
     "nuxt": "^4.7.0",
+    "nuxt-simple-cookie-consent": "1.1.12",
     "pinia": "^4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
     "random": "^5.5.1",
