@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { NavigationMenuItem } from '@nuxt/ui';
+import CookieModal from './components/CookieModal.vue';
 
 useHead({
   meta: [
@@ -26,6 +27,7 @@ useSeoMeta({
 });
 
 const route = useRoute();
+const modalRef = ref<InstanceType<typeof CookieModal>>();
 
 const puzzleItems = [
   {
@@ -228,12 +230,20 @@ function isPathActive(path: string): boolean {
       </template>
 
       <template #default>
-        <NuxtLink
-          to="/ai"
-          class="text-sm text-muted"
-        >
-          AI Disclosure / Policy
-        </NuxtLink>
+        <div class="flex gap-2 text-sm text-muted">
+          <NuxtLink
+            to="/ai"
+          >
+            AI Disclosure / Policy
+          </NuxtLink>
+          <USeparator orientation="vertical" class="hidden lg:block h-6 mx-1" />
+          <span
+            class="cursor-pointer"
+            @click="modalRef?.open()"
+          >
+            Open Cookie Preferences
+          </span>
+        </div>
       </template>
 
       <template #right>
@@ -255,5 +265,8 @@ function isPathActive(path: string): boolean {
         />
       </template>
     </UFooter>
+
+    <CookieBanner @open-modal="modalRef?.open()" />
+    <CookieModal ref="modalRef" />
   </UApp>
 </template>
