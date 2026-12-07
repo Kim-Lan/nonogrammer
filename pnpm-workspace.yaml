@@ -14,3 +14,7 @@ allowBuilds:
   unrs-resolver: false
   vue-demi: false
   workerd: false
+
+permissions:
+  drizzle-kit:
+    skills: false
