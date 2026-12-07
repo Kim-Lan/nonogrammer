@@ -4,7 +4,7 @@ const props = defineProps<{
   clues: number[][];
 }>();
 
-provide(Symbol('direction') as InjectionKey<'row' | 'column'>, props.direction);
+provide(directionKey, props.direction);
 
 const height = inject<number>(heightKey, 5);
 const width = inject<number>(widthKey, 5);
