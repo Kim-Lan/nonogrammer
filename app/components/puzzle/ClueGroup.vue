@@ -4,7 +4,7 @@ const props = defineProps<{
   groupClues: number[];
 }>();
 
-const direction = inject<'row' | 'column'>('direction');
+const direction = inject<'row' | 'column'>(directionKey);
 </script>
 
 <template>

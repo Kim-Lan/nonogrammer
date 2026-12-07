@@ -68,7 +68,7 @@ export default defineNuxtConfig({
         description: 'Required for the basic functionality of the website.',
         required: true,
       },
-      test: {
+      testing: {
         label: 'Testing',
         description: 'This is a test.',
         required: false,
