@@ -61,6 +61,11 @@ function getThickDividers(size: number): Set<number> {
 const puzzleState = ref<CellState[]>([]);
 const puzzleGrid = ref<HTMLElement | null>(null);
 
+const { rowCluesState, columnCluesState, onClueClicked, clearCluesState } = useCluesState();
+provide(rowCluesStateKey, rowCluesState);
+provide(columnCluesStateKey, columnCluesState);
+provide(onClueClickedKey, onClueClicked);
+
 function getCell(index: number): CellState {
   return puzzleState.value[index] ?? EMPTY_VALUE;
 }
@@ -86,6 +91,7 @@ const normalizedGrid: ComputedRef<Grid<string>> = computed(() => {
 
 function clear() {
   puzzleState.value = [];
+  clearCluesState();
 }
 
 defineExpose({
@@ -124,10 +130,26 @@ defineExpose({
         }"
       />
     </div>
-    <ClueContainer id="top-clues" direction="column" :clues="columnClues" />
-    <ClueContainer id="bottom-clues" direction="column" :clues="columnClues" />
-    <ClueContainer id="left-clues" direction="row" :clues="rowClues" />
-    <ClueContainer id="right-clues" direction="row" :clues="rowClues" />
+    <ClueContainer
+      id="top-clues"
+      direction="column"
+      :clues="columnClues"
+    />
+    <ClueContainer
+      id="bottom-clues"
+      direction="column"
+      :clues="columnClues"
+    />
+    <ClueContainer
+      id="left-clues"
+      direction="row"
+      :clues="rowClues"
+    />
+    <ClueContainer
+      id="right-clues"
+      direction="row"
+      :clues="rowClues"
+    />
   </div>
 </template>
 
@@ -191,28 +213,28 @@ defineExpose({
     &:hover {
       background-color: var(--puzzle-hover);
     }
+
+    &.filled::before {
+      box-sizing: border-box;
+      display: block;
+      position: absolute;
+      background-color: var(--puzzle-foreground);
+      width: 100%;
+      height: 100%;
+      content: '';
+      border: 1px solid var(--puzzle-background);
+      pointer-events: none;
+    }
+
+    &.marked::before {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      content: '\2716';
+      pointer-events: none;
+    }
   }
-}
-
-.filled::before {
-  box-sizing: border-box;
-  display: block;
-  position: absolute;
-  background-color: var(--puzzle-foreground);
-  width: 100%;
-  height: 100%;
-  content: '';
-  border: 1px solid var(--puzzle-background);
-  pointer-events: none;
-}
-
-.marked::before {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  content: '\2716';
-  pointer-events: none;
 }
 </style>

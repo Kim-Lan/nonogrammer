@@ -1,10 +1,8 @@
 <script setup lang="ts">
-const props = defineProps<{
+defineProps<{
   direction: 'row' | 'column';
   clues: number[][];
 }>();
-
-provide(directionKey, props.direction);
 
 const height = inject<number>(heightKey, 5);
 const width = inject<number>(widthKey, 5);
@@ -22,6 +20,7 @@ const thickColumns = inject<ComputedRef<Set<number>>>(thickColumnsKey, computed(
     <ClueGroup
       v-for="(group, groupIndex) in clues"
       :key="`clue_group_${direction}_${groupIndex}`"
+      :direction
       :group-index="groupIndex"
       :group-clues="group"
       class="clue-group"
@@ -38,6 +37,8 @@ const thickColumns = inject<ComputedRef<Set<number>>>(thickColumnsKey, computed(
 </template>
 
 <style lang="scss">
+@import "tailwindcss";
+
 .clue-container {
   color: var(--puzzle-foreground);
   border-collapse: collapse;

@@ -6,7 +6,7 @@ const props = defineProps<{
   errorMessage: string;
 }>();
 
-const emit = defineEmits<{
+defineEmits<{
   (e: 'newPuzzle'): void;
 }>();
 
@@ -20,15 +20,6 @@ const puzzleConfig = usePuzzleConfig();
 
 const timer = useTemplateRef('timer');
 const puzzleContainer = useTemplateRef('puzzleContainer');
-
-onUpdated(() => {
-  if (props.puzzle) {
-    puzzleConfig.height = props.puzzle.height!;
-    puzzleConfig.width = props.puzzle.width!;
-    puzzleConfig.difficulty = props.puzzle.difficulty!;
-    timer.value?.restart();
-  }
-});
 
 const solved = ref<boolean>(false);
 
@@ -94,13 +85,20 @@ async function checkPuzzleSolution(): Promise<boolean> {
   return false;
 }
 
-function onNewPuzzle() {
-  solvedMessage.value = '';
-  solvedErrorMessage.value = '';
-  solved.value = false;
-  puzzleContainer.value?.clear();
-  emit('newPuzzle');
-}
+onUpdated(() => {
+  if (props.puzzle) {
+    puzzleConfig.height = props.puzzle.height!;
+    puzzleConfig.width = props.puzzle.width!;
+    puzzleConfig.difficulty = props.puzzle.difficulty!;
+
+    solvedMessage.value = '';
+    solvedErrorMessage.value = '';
+    solved.value = false;
+
+    puzzleContainer.value?.clear();
+    timer.value?.restart();
+  }
+});
 </script>
 
 <template>
@@ -128,7 +126,7 @@ function onNewPuzzle() {
       :disabled="isLoading"
       :solved
       @submit="onSubmit"
-      @new-puzzle="onNewPuzzle"
+      @new-puzzle="$emit('newPuzzle')"
     />
 
     <div
