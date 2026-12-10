@@ -21,7 +21,7 @@ const onClueClicked = inject<(direction: 'row' | 'column', groupIndex: number, i
       v-for="(clue, index) in props.groupClues"
       :key="`clue_${direction}_${groupIndex}_${index}`"
       class="clue-item"
-      :class="cluesState[groupIndex] && cluesState[groupIndex]![index] === 'marked' ? 'text-muted' : 'text-neutral'"
+      :class="cluesState[groupIndex] && cluesState[groupIndex]![index] === 'marked' ? 'text-secondary-500 hover:text-secondary-600' : 'text-neutral hover:text-neutral-500'"
       @click="() => onClueClicked(direction, groupIndex, index)"
     >
       {{ clue }}

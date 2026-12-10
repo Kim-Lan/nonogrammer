@@ -59,7 +59,7 @@ function handleAcceptNecessary() {
           Accept All
         </UButton>
         <UButton
-          variant="link"
+          variant="ghost"
           @click="handleOpenModal"
         >
           Customize
